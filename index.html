@@ -160,6 +160,68 @@
       animation: rise 1s ease-out 0.5s both;
     }
 
+    .bgm {
+      position: fixed;
+      z-index: 3;
+      left: clamp(0.75rem, 2.5vw, 1.5rem);
+      bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+      animation: rise 1s ease-out 0.45s both;
+    }
+
+    .bgm-toggle {
+      appearance: none;
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      background: rgba(4, 8, 16, 0.42);
+      color: rgba(244, 241, 234, 0.78);
+      backdrop-filter: blur(8px);
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      min-height: 2rem;
+      padding: 0 0.85rem;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .bgm-toggle:hover {
+      color: var(--ink);
+      border-color: rgba(244, 241, 234, 0.45);
+      background: rgba(4, 8, 16, 0.58);
+    }
+
+    .bgm-panel {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      border: 0;
+      background: transparent;
+    }
+
+    .bgm.is-open .bgm-panel {
+      width: 231px;
+      height: 60px;
+      opacity: 0.88;
+      pointer-events: auto;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      background: rgba(4, 8, 16, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .bgm-panel iframe {
+      display: block;
+      width: 330px;
+      height: 86px;
+      border: 0;
+      transform: scale(0.7);
+      transform-origin: top left;
+      pointer-events: auto;
+    }
+
     @keyframes rise {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -173,15 +235,22 @@
         padding-bottom: 4.5rem;
       }
       .brand { font-size: clamp(3rem, 16vw, 4.2rem); }
+      .stage { padding-bottom: 5.5rem; }
+      .credit {
+        right: clamp(1rem, 3vw, 2rem);
+        left: auto;
+        bottom: clamp(1rem, 3vw, 1.75rem);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .bg-slide,
-      .brand, .headline, .lead, .cta, .credit {
+      .brand, .headline, .lead, .cta, .credit, .bgm {
         animation: none !important;
         transition: opacity 0.4s ease !important;
         transform: none !important;
       }
+      .bgm-panel iframe { transform: scale(0.7); }
     }
   </style>
 </head>
@@ -198,6 +267,20 @@
       <a class="ghost" href="mailto:501831625@qq.com">联系</a>
     </div>
   </main>
+
+  <div class="bgm" id="bgm">
+    <button type="button" class="bgm-toggle" id="bgm-toggle" aria-expanded="false" aria-controls="bgm-panel">
+      音乐
+    </button>
+    <div class="bgm-panel" id="bgm-panel">
+      <iframe
+        title="网易云音乐播放器"
+        frameborder="no"
+        allow="autoplay"
+        src="https://music.163.com/outchain/player?type=2&id=2135272238&auto=1&height=66"
+      ></iframe>
+    </div>
+  </div>
 
   <p class="credit">背景截图 · SpaceEngine</p>
 
@@ -235,6 +318,14 @@
         nodes[index].classList.add("is-active");
       }, 8000);
     }
+
+    const bgm = document.getElementById("bgm");
+    const bgmToggle = document.getElementById("bgm-toggle");
+    bgmToggle.addEventListener("click", function () {
+      const open = bgm.classList.toggle("is-open");
+      bgmToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      bgmToggle.textContent = open ? "收起" : "音乐";
+    });
   </script>
 </body>
 </html>
